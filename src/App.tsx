@@ -5,6 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { ServicesSection } from "@/components/ServicesSection";
+import { PriceListSection } from "@/components/PriceListSection";
+import { GroomPackagesSection } from "@/components/GroomPackagesSection";
 import { TransformationSection } from "@/components/TransformationSection";
 import { GallerySection } from "@/components/GallerySection";
 import { AboutSection } from "@/components/AboutSection";
@@ -12,6 +14,7 @@ import { BrandExperienceSection } from "@/components/BrandExperienceSection";
 import { BookingSection } from "@/components/BookingSection";
 import { LocationContactSection } from "@/components/LocationContactSection";
 import { Footer } from "@/components/Footer";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 export function App() {
   const [selectedService, setSelectedService] = useState<string>(
@@ -26,6 +29,8 @@ export function App() {
           <Hero />
           <Marquee />
           <ServicesSection onSelectService={setSelectedService} />
+          <PriceListSection />
+          <GroomPackagesSection />
           <TransformationSection />
           <GallerySection />
           <AboutSection />
@@ -34,6 +39,7 @@ export function App() {
           <LocationContactSection />
         </main>
         <Footer onSelectService={setSelectedService} />
+        <FloatingWhatsApp />
       </div>
     </MotionConfig>
   );

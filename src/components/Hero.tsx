@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { SALON_INFO } from "@/data/salonData";
+import { buildGeneralWhatsAppLink } from "@/lib/whatsapp";
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
@@ -101,7 +102,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={itemVariants}
-              className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+              className="mt-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4"
             >
               <a
                 href="#book"
@@ -116,13 +117,23 @@ export function Hero() {
 
               <a
                 href="#services"
-                className="group inline-flex items-center justify-center gap-3 border border-[#F7F3ED]/40 bg-[#201D19]/35 px-8 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#F7F3ED] backdrop-blur-sm transition-all duration-300 hover:border-[#F7F3ED] hover:bg-[#F7F3ED]/10"
+                className="group inline-flex items-center justify-center gap-3 border border-[#F7F3ED]/40 bg-[#201D19]/35 px-7 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#F7F3ED] backdrop-blur-sm transition-all duration-300 hover:border-[#F7F3ED] hover:bg-[#F7F3ED]/10"
               >
                 EXPLORE OUR SERVICES
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
+              </a>
+
+              <a
+                href={buildGeneralWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2.5 border border-[#25D366]/60 bg-[#26351B]/80 px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-[#F7F3ED] backdrop-blur-sm transition-all duration-300 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                WhatsApp Now
               </a>
             </motion.div>
           </div>

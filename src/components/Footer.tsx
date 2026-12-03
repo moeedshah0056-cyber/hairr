@@ -1,5 +1,6 @@
-import { Instagram, MapPin, Phone } from "lucide-react";
+import { Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SALON_INFO, SERVICES } from "@/data/salonData";
+import { buildGeneralWhatsAppLink } from "@/lib/whatsapp";
 
 interface FooterProps {
   onSelectService: (serviceTitle: string) => void;
@@ -32,7 +33,7 @@ export function Footer({ onSelectService }: FooterProps) {
               Sector H, Phase 6, DHA, Lahore—shaped by precision, calm spaces,
               and personal style.
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex items-center gap-3">
               <a
                 href={SALON_INFO.instagramUrl}
                 target="_blank"
@@ -41,6 +42,15 @@ export function Footer({ onSelectService }: FooterProps) {
                 className="inline-flex h-10 w-10 items-center justify-center border border-[#F7F3ED]/25 text-[#F7F3ED] transition-colors hover:border-[#A77B55] hover:bg-[#A77B55]"
               >
                 <Instagram className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={buildGeneralWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 border border-[#25D366]/50 bg-[#26351B] px-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F7F3ED] transition-colors hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                Book on WhatsApp
               </a>
             </div>
           </div>
@@ -59,6 +69,16 @@ export function Footer({ onSelectService }: FooterProps) {
               <li>
                 <a href="#services" className="hover:text-[#F7F3ED] transition-colors">
                   Services
+                </a>
+              </li>
+              <li>
+                <a href="#price-list" className="hover:text-[#F7F3ED] transition-colors">
+                  Price List
+                </a>
+              </li>
+              <li>
+                <a href="#groom-packages" className="hover:text-[#F7F3ED] transition-colors">
+                  Groom Packages
                 </a>
               </li>
               <li>

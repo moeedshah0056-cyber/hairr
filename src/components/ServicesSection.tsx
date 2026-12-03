@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/salonData";
+import { buildGeneralWhatsAppLink, buildServiceWhatsAppLink } from "@/lib/whatsapp";
 import { Reveal } from "@/components/Reveal";
 
 interface ServicesSectionProps {
@@ -42,9 +43,24 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             <p className="max-w-md text-base sm:text-lg leading-relaxed text-[#77716A]">
               A refined approach to personal grooming and individual style.
             </p>
-            <p className="mt-3 text-xs uppercase tracking-[0.18em] text-[#77716A]/85">
-              Proposed categories — tailored &amp; confirmed upon consultation
-            </p>
+            <div className="mt-5 flex flex-wrap lg:justify-end gap-3">
+              <a
+                href="#price-list"
+                className="inline-flex items-center gap-2 border border-[#201D19] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#201D19] transition-colors hover:bg-[#201D19] hover:text-[#F7F3ED]"
+              >
+                View Full Price List
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={buildGeneralWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#26351B] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#F7F3ED] transition-colors hover:bg-[#A77B55]"
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                Book on WhatsApp
+              </a>
+            </div>
           </div>
         </Reveal>
 
@@ -96,21 +112,24 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   </p>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-[#DED5C9] flex items-center justify-between">
+                <div className="mt-8 pt-5 border-t border-[#DED5C9] flex items-center justify-between gap-3">
+                  <a
+                    href={buildServiceWhatsAppLink(service.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#26351B] transition-colors duration-300 hover:text-[#A77B55]"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    Book Now
+                  </a>
                   <button
                     type="button"
                     onClick={() => handleBookClick(service)}
-                    className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#201D19] transition-colors duration-300 group-hover:text-[#A77B55] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#77716A] transition-colors hover:text-[#201D19] cursor-pointer"
                   >
-                    Book / Inquire Now
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
+                    Request Form
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                   </button>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#77716A]">
-                    By Consultation
-                  </span>
                 </div>
               </div>
             </motion.article>

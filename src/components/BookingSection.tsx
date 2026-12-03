@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { SALON_INFO, SERVICES } from "@/data/salonData";
+import { GROOM_PACKAGES } from "@/data/pricingData";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { Reveal } from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,8 +39,7 @@ export function BookingSection({ selectedService }: BookingSectionProps) {
       message.trim() ? `- Additional Message: ${message.trim()}` : null,
     ].filter(Boolean);
 
-    const encoded = encodeURIComponent(lines.join("\n"));
-    return `https://wa.me/${SALON_INFO.whatsappNumber}?text=${encoded}`;
+    return buildWhatsAppLink(lines.join("\n"));
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -162,11 +163,23 @@ export function BookingSection({ selectedService }: BookingSectionProps) {
                     onChange={(e) => setService(e.target.value)}
                     className="flex h-12 w-full border-b border-[#DED5C9]/30 bg-[#201D19] px-0 py-2 text-sm text-[#F7F3ED] transition-colors focus:border-[#A77B55] focus:outline-none cursor-pointer"
                   >
-                    {SERVICES.map((item) => (
-                      <option key={item.id} value={item.title}>
-                        {item.title}
-                      </option>
-                    ))}
+                    <optgroup label="Service Categories">
+                      {SERVICES.map((item) => (
+                        <option key={item.id} value={item.title}>
+                          {item.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="The Groom Collection">
+                      {GROOM_PACKAGES.map((pkg) => (
+                        <option
+                          key={pkg.id}
+                          value={`${pkg.titleForBooking} Groom Package (${pkg.price})`}
+                        >
+                          {pkg.titleForBooking} Groom Package ({pkg.price})
+                        </option>
+                      ))}
+                    </optgroup>
                     <option value="General Consultation / Other">
                       General Consultation / Other
                     </option>

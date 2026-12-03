@@ -7,6 +7,7 @@ import {
   Phone,
 } from "lucide-react";
 import { SALON_INFO } from "@/data/salonData";
+import { buildGeneralWhatsAppLink } from "@/lib/whatsapp";
 import { Reveal } from "@/components/Reveal";
 
 export function LocationContactSection() {
@@ -100,10 +101,10 @@ export function LocationContactSection() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={`https://wa.me/${SALON_INFO.whatsappNumber}`}
+                href={buildGeneralWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-[#201D19] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F7F3ED] hover:bg-[#A77B55] transition-colors"
+                className="inline-flex items-center gap-1.5 bg-[#26351B] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F7F3ED] hover:bg-[#A77B55] transition-colors"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 WhatsApp
